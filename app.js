@@ -176,11 +176,11 @@ const waiting = () => rows.filter(r => on(r) && !issue(r) && !placed(r._k).lengt
 const len = s => [...s].reduce((n, c) => n + (/[ -~]/.test(c) ? .55 : 1), 0);
 const text = (r, L) => {
   const W = L.w - 10, k0 = kei(r) && '　' + kei(r), man = r['姓'] || r['名'], out = [];
-  const add = (s, max, c = '') => { if (s) { const z = Math.max(2.7, Math.min(max, W / len(s))); out.push({ s, z, c, n: Math.ceil(len(s) * z / W - .01) }); } };
-  add(r['郵便番号'] && '〒' + fmt(r['郵便番号']), 3.9); add(r['住所1'], 3.9); add(r['住所2'], 3.7);
+  const add = (s, max, c = '') => { if (s) { const l = len(s) + (c === 'in' ? 2 : 0), z = Math.max(2.7, Math.min(max, W / l)); out.push({ s, z, c, n: Math.ceil(l * z / W - .01) }); } }; // in: 全角2文字の字下げ
+  add(r['郵便番号'] && '〒' + fmt(r['郵便番号']), 3.9); add(r['住所1'], 3.9); add(r['住所2'], 3.7, r['住所1'] && 'in');
   if (man) { add(r['会社名'], 3.7); add(r['部署役職'], 3.4); }
-  else { // 個人名がない宛先。会社名を左、「部署＋敬称」を次の行の右端に、同じ大きさで置く
-    const L2 = r['部署役職'] ? [r['会社名'], r['部署役職'] + k0] : [r['会社名'] + k0], z = Math.max(2.7, Math.min(5.2, ...L2.map(x => W / len(x))));
+  else { // 個人名がない宛先。会社名を左、「部署＋敬称」を次の行に右揃えで、同じ大きさで置く
+    const L2 = r['部署役職'] ? [r['会社名'], r['部署役職'] + k0] : [r['会社名'] + k0], z = Math.max(2.7, Math.min(5.2, ...L2.map((x, i) => W / (len(x) + i * 2))));
     L2.forEach((x, i) => x && out.push({ s: x, z, c: i ? 'e' : '', n: Math.ceil(len(x) * z / W - .01), gap: i ? .6 : 2 }));
   }
   if (man) { // 連名に「小林 葵」のように姓も書くと、その姓で印刷する
@@ -190,7 +190,7 @@ const text = (r, L) => {
     L2.forEach((s, i) => out.push({ s, z, c: 'n', n: 1, gap: i ? 0 : 2 }));
   }
   const k = Math.min(1, (L.h - 6) / out.reduce((h, o) => h + o.z * 1.3 * o.n + (o.gap || 0), 0)), mm = v => `calc(${(v * k).toFixed(2)}*var(--mm))`;
-  return `<div class="t">${out.map(o => `<div class="${o.c}" style="font-size:${mm(o.z)};margin-top:${mm(o.gap || 0)}">${esc(o.s)}</div>`).join('')}</div>`;
+  return `<div class="t"><div class="b">${out.map(o => `<div class="${o.c}" style="font-size:${mm(o.z)};margin-top:${mm(o.gap || 0)}">${esc(o.s)}</div>`).join('')}</div></div>`;
 };
 const box = (L, i) => { const { x, y } = rect(L, i), m = v => `calc(${v.toFixed(2)}*var(--mm))`; return `left:${m(x)};top:${m(y)};width:${m(L.w)};height:${m(L.h)};border-radius:${m(L.gx ? 2 : 0)}`; };
 const lim = v => Math.max(-10, Math.min(10, +v || 0));
