@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>宛名シール印刷</title>
+<meta name="claude:search" content="A4の宛名シールに住所を印刷するWebアプリ。ダイソーの10面シールに対応し、A4シートの図の上で、どの面に誰の宛名を印刷するかを指定する。使用済みの面は避けられる。住所はGoogleスプレッドシートで管理する。ラベル印刷、差し込み印刷。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500&family=Klee+One&family=Yuji+Syuku&display=swap">
+<link rel="stylesheet" href="app.css"></head><body>
+<header><h1>宛名シール印刷</h1><div class="r"><button id="relay" hidden data-tip="パネルの幅と高さを最初の状態に戻します">レイアウトを初期化</button><button id="reload" class="go" aria-label="スプレッドシートを再読み込み"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg></button></div></header>
+<nav role="tablist"><button role="tab" id="t-list" data-tab="list">住所一覧</button><button role="tab" id="t-print" data-tab="print">印刷</button><button role="tab" id="t-set" data-tab="set">設定</button></nav>
+<main>
+<section id="print">
+  <div id="desk">
+    <div class="bar"><div id="pages"></div><div class="acts"><button id="undo">元に戻す</button><button id="clear">宛名を全部外す</button><button id="fresh">全部未使用に戻す</button></div></div>
+    <div id="view"></div>
+    <p id="legend">一覧の宛名を、シールの枠にドラッグして配置します。<br>枠をクリックで選んでから、宛名をクリックしても配置できます。<br>ShiftやCtrl（Macは⌘も可）+クリックで、複数の枠を選べます。</p>
+  </div>
+  <div class="sp" data-sp="l" role="separator" tabindex="0" aria-orientation="vertical" aria-label="A4の図の幅"></div>
+<aside id="who" aria-label="宛名を選ぶ">
+    <div class="pad"><div class="seg" id="kind"></div>
+    <input id="q" type="search" placeholder="名前、住所で検索" aria-label="検索">
+    <button id="fill"></button></div>
+    <div id="people"></div>
+  </aside>
+  <div class="sp" data-sp="r" role="separator" tabindex="0" aria-orientation="vertical" aria-label="宛名の幅"></div>
+  <div id="mid"><aside id="ctl" aria-label="印刷の設定">
+    <div id="slot"></div>
+    <div><label for="seal">シールの種類</label><div id="label"></div></div>
+    <div><label for="font">フォント</label><div class="fr"><select id="font"></select><input id="fontn" hidden maxlength="60" placeholder="例：游教科書体" aria-label="フォント名"></div><small id="fontw"></small></div>
+    <div><label>位置の微調整（mm）</label><div class="xy"><div><label for="ox">右へ</label><input id="ox" type="number" step="0.5" min="-10" max="10"></div><div><label for="oy">下へ</label><input id="oy" type="number" step="0.5" min="-10" max="10"></div></div></div>
+    <div><label>試し刷り</label><label class="ck"><input type="checkbox" id="guide">シールの枠線を目安に付ける</label></div>
+    <div id="go"><button id="doprint" class="go"></button><small>印刷画面では、用紙「A4」、余白「なし」、倍率100%にします。</small></div>
+  </aside>
+  <div class="sp" data-sp="t" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="設定の高さ"></div>
+    <section id="msg" aria-label="確認が必要な宛名"><div class="wh"><h3>要確認</h3><span id="msgn"></span></div><div id="msgs"></div></section></div>
+</section>
+<section id="list" hidden>
+  <div class="tools"><div class="seg" id="kind2"></div><input id="q2" type="search" placeholder="名前、住所、メモで検索" aria-label="検索"><select id="pref" aria-label="都道府県"></select><select id="chk" aria-label="状態"><option value="">状態：すべて</option><option value="bad">要確認だけ</option><option value="on">印刷する</option><option value="off">印刷しない</option></select></div>
+  <div id="grid"></div><p id="count"></p>
+</section>
+<section id="set" hidden><h2>住所ファイル</h2><div id="sbody" aria-live="polite"></div><h2>設定のリセット</h2><p>住所ファイルの連携と、保存した印刷の設定（シールの種類、宛名の配置、使用済みの面、フォント、位置の微調整、試し刷り用の枠線）を消し、最初の状態に戻します。スプレッドシートの内容は消えません。</p><div id="rbody"></div></section>
+</main>
+<footer><span id="ver"></span><span id="demo" hidden>見本データで動いています</span></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><div id="out"></div>
+<script src="app.js"></script></body></html>
