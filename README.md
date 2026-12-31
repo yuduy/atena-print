@@ -2,6 +2,10 @@
 
 Googleスプレッドシートの住所録を読み込み、A4の宛名シールに印刷するWebアプリです。Google Apps Scriptで動きます。はがきに印刷する [hagaki-print](https://github.com/yuduy/hagaki-print) の、宛名シール版です。
 
+**ツールを開く: https://script.google.com/macros/s/AKfycbxCcGxsijfRfNgEC6NT-i0nrGfHmUdCbBafm-GytOkFEUb3KG_oOt9X1UHGhlA3H75KgA/exec**
+
+Googleアカウントでログインして使います。初めて開いたときは、アクセスの許可が必要です。
+
 - シールのどの面に誰の宛名を印刷するかを、A4の図の上で選べます。ドラッグでも配置できます。
 - はがした面を「使用済み」にしておくと、使いかけのシートの残りだけに印刷できます。
 - 使う人それぞれの権限で動き、読めるのは、その人がこのツールで作ったスプレッドシートだけです。
@@ -51,7 +55,7 @@ npx @google/clasp@3.4.1 push --force
 npx @google/clasp@3.4.1 create-deployment
 ```
 
-画面やコードを直したら、表示されたデプロイIDを使って反映します。同じIDを更新するので、URLは変わりません。
+画面やコードを直したら、デプロイID（ツールのURLの `/s/` と `/exec` の間）を使って反映します。同じIDを更新するので、URLは変わりません。
 
 ```sh
 python3 tools/build.py
